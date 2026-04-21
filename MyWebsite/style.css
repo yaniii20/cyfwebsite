@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+}
+
+:root {
+    --primary-color: #ff6600;
+    --secondary-color: #1B263B;
+    --white-color: #F5F5F5;
+}
+
+/* --- GLOBAL LAYOUT --- */
+body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; 
+}
+
+/* --- LOGO FIX --- */
+.nav-logo, .nav-logo .logo-text {
+    text-decoration: none !important;
+    color: var(--white-color);
+}
+
+/* --- OVERLAY PARA SA BLUR --- */
+.menu-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(0px);
+    visibility: hidden;
+    opacity: 0;
+    transition: all 0.4s ease;
+    z-index: 99;
+}
+
+body.show-mobile-menu .menu-overlay {
+    visibility: visible;
+    opacity: 1;
+    backdrop-filter: blur(8px);
+}
+
+/* --- NAVBAR --- */
+header { 
+    background-color: var(--primary-color); 
+    position: sticky; /* Ito ang nagpapakapit sa kanya */
+    top: 0;           /* Dito sinasabi na sa pinakataas siya kakapit */
+    z-index: 1000;    /* Sinisiguro nito na laging nasa ibabaw ang navbar */
+    width: 100%;
+}
+
+
+header .navbar {
+    display: flex;
+    padding: 20px;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-links li a {
+    padding: 10px 20px;
+    color: var(--white-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    background-color: var(--secondary-color);
+    border-radius: 15px;
+}
+
+/* --- MOBILE BUTTONS --- */
+#menu-open-button, #menu-close-button {
+    display: none;
+    cursor: pointer;
+    color: white;
+    font-size: 1.5rem;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #ff6600 0%, #fffcf8 100%); 
+    transition: filter 0.4s ease;
+    position: relative;
+    padding: 50px 0; /* Dagdag space para hindi dikit sa navbar at footer */
+}
+
+.hero .container {
+    display: flex;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 50px;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: px; /* Inadjust ko para hindi sobrang laki */
+    border-radius: 30px;
+    box-shadow: 20px 20px 60px rgba(0,0,0,0.1);
+}
+
+.hero-text h1 { font-size: 4.5rem; font-weight: 900; line-height: 1; color: #333; }
+.hero-text h1 span { color: var(--primary-color); }
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 30px; /* Inadjust mula 70px para mas compact */
+}
+
+/* --- FOOTER SECTION --- */
+.site-footer {
+    background-color: #1a1a2e;
+    color: white;
+    padding: 60px 20px;
+    margin-top: auto; /* ITO ANG TRICK: Itutulak nito ang footer sa pinakababa */
+    width: 100%;
+}
+
+.footer-wrapper {
+    display: flex;
+    justify-content: space-around;
+    max-width: 1100px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-column h4 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+}
+
+.footer-column p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #cbd5e0;
+    margin-bottom: 10px;
+}
+
+.footer-column a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: var(--primary-color);
+    padding-left: 5px; /* Konting galaw kapag hinover */
+}
+
+/* --- MOBILE VIEW (900px Pababa) --- */
+@media screen and (max-width: 900px) {
+    #menu-open-button { display: block; }
+
+    
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -300px;
+        height: 100vh;
+        width: 280px;
+        background-color: var(--primary-color);
+        flex-direction: column;
+        padding: 100px 20px;
+        transition: 0.4s ease;
+        z-index: 100;
+    }
+
+    body.show-mobile-menu .nav-links { right: 0; }
+
+    body.show-mobile-menu #menu-close-button {
+        display: block;
+        position: absolute;
+        top: 20px; right: 20px;
+        background: none;
+        border: none;
+    }
+
+    .hero .container { flex-direction: column; text-align: center; }
+    .hero-text h1 { font-size: 3rem; }
+    
+    .footer-wrapper {
+        text-align: center;
+        flex-direction: column;
+    }
+}
